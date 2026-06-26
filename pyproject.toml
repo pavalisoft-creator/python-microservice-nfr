@@ -1,0 +1,52 @@
+[project]
+name = "python-microservice-nfr"
+version = "0.1.0"
+description = "Python microservice with comprehensive Non-Functional Requirements (NFRs)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.111.0",
+    "uvicorn[standard]==0.30.1",
+    "pydantic==2.7.4",
+    "pydantic-settings==2.3.4",
+    "sqlalchemy==2.0.31",
+    "alembic==1.13.1",
+    "asyncpg==0.29.0",
+    "aiosqlite==0.20.0",
+    "redis==5.0.7",
+    "prometheus-client==0.20.0",
+    "prometheus-fastapi-instrumentator==7.0.0",
+    "python-jose[cryptography]==3.3.0",
+    "passlib[bcrypt]==1.7.4",
+    "httpx==0.27.0",
+    "tenacity==8.4.2",
+    "pybreaker==1.2.0",
+    "slowapi==0.1.9",
+    "structlog==24.2.0",
+    "python-json-logger==2.0.7",
+    "python-multipart==0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.2.2",
+    "pytest-asyncio==0.23.7",
+    "pytest-cov==5.0.0",
+    "httpx==0.27.0",
+    "ruff==0.4.10",
+    "mypy==1.10.1",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
